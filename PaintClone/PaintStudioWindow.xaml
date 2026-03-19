@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:PaintClone"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
     Title="PaintStudioWindow"
     Width="1200"
     Height="900"
@@ -15,13 +16,33 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ComboBox
-            x:Name="cmbColourSelector"
-            Grid.Row="0"
-            MinHeight="60"
-            MaxHeight="60"
-            Margin="10" />
+        <Grid>
 
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ComboBox
+                x:Name="cmbColourSelector"
+                Grid.Column="0"
+                MinHeight="60"
+                MaxHeight="60"
+                Margin="10" />
+            <ComboBox
+                x:Name="cmbToolSelector"
+                Grid.Column="1"
+                MinHeight="60"
+                MaxHeight="60"
+                Margin="10" />
+
+            <xctk:ButtonSpinner
+                x:Name="spnrBrushThickness"
+                Grid.Column="2"
+                >
+                
+            </xctk:ButtonSpinner>
+        </Grid>
         <Canvas
             x:Name="DrawingCanvas"
             Grid.Row="1"

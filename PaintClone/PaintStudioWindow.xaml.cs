@@ -56,8 +56,8 @@ namespace PaintClone
         //ADD ME
         private Brush currentPenBrush = Brushes.Black;
 
-
-        private void cmbColourSelector_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        //ADD ME
+        private void cmbColourSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cmbColourSelector.SelectedItem is ColourOptions selectedColour)
             {
