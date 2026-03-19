@@ -10,6 +10,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Xceed.Wpf.Toolkit;
 
 namespace PaintClone
 {
@@ -113,6 +114,19 @@ namespace PaintClone
 
             Point currentPoint = e.GetPosition(DrawingCanvas);
             currentStroke.Points.Add(currentPoint);
+        }
+
+        private void spnrBrushThickness_Spin(object sender, SpinEventArgs e)
+        {
+            ButtonSpinner spinner = (ButtonSpinner)sender;
+            TextBox txtBox = (TextBox)spinner.Content;
+
+            double value = String.IsNullOrEmpty(txtBox.Text) ? 0 : Convert.ToDouble(txtBox.Text);
+            if (e.Direction == SpinDirection.Increase)
+                value += 0.5;
+            else
+                value -= 0.5;
+            txtBox.Text = value.ToString();
         }
     }
 }

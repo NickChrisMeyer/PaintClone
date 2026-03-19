@@ -36,11 +36,14 @@
                 MaxHeight="60"
                 Margin="10" />
 
-            <xctk:ButtonSpinner
-                x:Name="spnrBrushThickness"
-                Grid.Column="2"
-                >
-                
+            <xctk:ButtonSpinner x:Name="spnrBrushThickness" 
+                                Grid.Column="2" Spin="spnrBrushThickness_Spin">
+                <TextBox
+                    HorizontalContentAlignment="Right"
+                    FontSize="36"
+                    Margin="5"
+                    Text="0" />
+
             </xctk:ButtonSpinner>
         </Grid>
         <Canvas
