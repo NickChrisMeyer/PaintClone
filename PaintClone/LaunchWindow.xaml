@@ -5,19 +5,32 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:PaintClone"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Title="MainWindow"
     Width="300"
-    Height="150"
+    Height="250"
+    Background="{DynamicResource ApplicationBackgroundBrush}"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
-    <Grid>
+    <Grid Background="{DynamicResource ApplicationBackgroundBrush}">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBox
-            x:Name="userNameInput"
+        <ui:SymbolIcon
             Grid.Row="0"
+            Width="60"
+            Height="60"
+            Margin="10"
+            HorizontalAlignment="Center"
+            FontSize="60"
+            Symbol="AirplaneLanding24" />
+
+        <ui:TextBox
+            x:Name="userNameInput"
+            Grid.Row="1"
             Margin="10"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
@@ -26,12 +39,15 @@
             TextWrapping="NoWrap"
             ToolTip="Enter your name here"
             VerticalScrollBarVisibility="Auto" />
-        <Button
+
+        <ui:Button
             x:Name="btnStartPaintStudio"
-            Grid.Row="1"
+            Grid.Row="2"
             Margin="10"
             Padding="10,5"
+            HorizontalAlignment="Center"
+            Click="btnStartPaintStudio_Click"
             Content="Start Paint Studio"
-            FontSize="16" Click="btnStartPaintStudio_Click" />
+            FontSize="16" />
     </Grid>
 </Window>

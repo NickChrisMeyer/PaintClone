@@ -5,47 +5,121 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:PaintClone"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Title="PaintStudioWindow"
     Width="1200"
     Height="900"
+    Background="{DynamicResource ApplicationBackgroundBrush}"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
-    <Grid>
+    <Grid Background="{DynamicResource ApplicationBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid>
+        <!-- Toolbar with WPF-UI Components -->
+        <StackPanel 
+            Background="{DynamicResource ControlFillColorDefaultBrush}" 
+            Orientation="Horizontal"
+            Margin="10">
 
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <ComboBox
-                x:Name="cmbColourSelector"
-                Grid.Column="0"
-                MinHeight="60"
-                MaxHeight="60"
-                Margin="10" />
-            <ComboBox
-                x:Name="cmbToolSelector"
-                Grid.Column="1"
-                MinHeight="60"
-                MaxHeight="60"
-                Margin="10" />
+            <!-- Color Selector -->
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="0,0,20,0">
+                <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="12" Margin="0,0,0,5">Color</TextBlock>
+                <ComboBox
+                    x:Name="cmbColourSelector"
+                    MinWidth="120"
+                    MinHeight="40" />
+            </StackPanel>
 
-            <xctk:ButtonSpinner x:Name="spnrBrushThickness" 
-                                Grid.Column="2" Spin="spnrBrushThickness_Spin">
-                <TextBox
-                    HorizontalContentAlignment="Right"
-                    FontSize="36"
-                    Margin="5"
-                    Text="0" />
+            <!-- Tool Selector -->
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="0,0,20,0">
+                <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="12" Margin="0,0,0,5">Tool</TextBlock>
+                <ComboBox
+                    x:Name="cmbToolSelector"
+                    MinWidth="120"
+                    MinHeight="40" />
+            </StackPanel>
 
-            </xctk:ButtonSpinner>
-        </Grid>
+            <!-- Brush Thickness Control -->
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="0,0,20,0">
+                <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="12" Margin="0,0,0,5">Thickness</TextBlock>
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button
+                        x:Name="btnThicknessDown"
+                        Click="btnThicknessDown_Click"
+                        Padding="8"
+                        MinWidth="40"
+                        MinHeight="40"
+                        Content="-"
+                        Margin="0,0,5,0" />
+                    <TextBox
+                        x:Name="txtBrushThickness"
+                        MinWidth="50"
+                        MinHeight="40"
+                        Text="1"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        FontSize="14"
+                        Margin="0,0,5,0" />
+                    <ui:Button
+                        x:Name="btnThicknessUp"
+                        Click="btnThicknessUp_Click"
+                        Padding="8"
+                        MinWidth="40"
+                        MinHeight="40"
+                        Content="+" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Separator -->
+            <Separator Width="1" VerticalAlignment="Stretch" Margin="10,0" />
+
+            <!-- Action Buttons -->
+            <ui:Button
+                x:Name="btnClearCanvas"
+                Click="btnClearCanvas_Click"
+                Appearance="Secondary"
+                MinHeight="40"
+                Padding="10,0"
+                VerticalAlignment="Center"
+                Margin="0,0,10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:SymbolIcon Symbol="Delete20" Margin="0,0,5,0" />
+                    <TextBlock>Clear</TextBlock>
+                </StackPanel>
+            </ui:Button>
+
+            <ui:Button
+                x:Name="btnUndo"
+                Click="btnUndo_Click"
+                Appearance="Secondary"
+                MinHeight="40"
+                Padding="10,0"
+                VerticalAlignment="Center"
+                Margin="0,0,10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:SymbolIcon Symbol="ArrowUndo20" Margin="0,0,5,0" />
+                    <TextBlock>Undo</TextBlock>
+                </StackPanel>
+            </ui:Button>
+
+            <ui:Button
+                x:Name="btnSave"
+                Click="btnSave_Click"
+                Appearance="Primary"
+                MinHeight="40"
+                Padding="10,0"
+                VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:SymbolIcon Symbol="Save20" Margin="0,0,5,0" />
+                    <TextBlock>Save</TextBlock>
+                </StackPanel>
+            </ui:Button>
+        </StackPanel>
+
+        <!-- Canvas for Drawing -->
         <Canvas
             x:Name="DrawingCanvas"
             Grid.Row="1"
